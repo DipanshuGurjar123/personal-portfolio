@@ -8,11 +8,7 @@ import Footer from '../component/Footer'
 const Home = () => {
   return (
     <div>
-      <Header />
-      <Hero />
-      <About />
-      <Contact />
-      <Footer />
+      
     </div>
   )
 }
