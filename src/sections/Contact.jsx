@@ -1,7 +1,69 @@
 
-import { FiMail, FiGithub, FiLinkedin, FiSend } from "react-icons/fi";
+import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
+import { FiSend, FiMail, FiGithub, FiLinkedin } from "react-icons/fi";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+
+  // Input handle karna
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  // EmailJS se message send karna
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setLoading(true);
+    setStatus("");
+
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+
+      setStatus("Message sent successfully!");
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+
+      setStatus(
+        error?.text || "Failed to send message. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -11,131 +73,167 @@ const Contact = () => {
 
         {/* Heading */}
         <div className="text-center mb-14">
-          <p className="text-accent tracking-[4px] text-sm font-semibold mb-3">
+          <p className="text-accent tracking-widest text-sm mb-3">
             GET IN TOUCH
           </p>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
-            Contact <span className="text-accent">Me</span>
+          <h2 className="text-3xl sm:text-4xl font-bold">
+            Contact Me
           </h2>
-
-          <p className="text-text/60 mt-5 max-w-xl mx-auto leading-7">
-            Have a project in mind or want to discuss an opportunity?
-            Feel free to get in touch.
-          </p>
         </div>
 
-        {/* Contact Content */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 
           {/* Left Side */}
           <div>
             <h3 className="text-2xl sm:text-3xl font-bold mb-5">
-              Let's Work <span className="text-accent">Together</span>
+              Let's Work Together
             </h3>
 
-            <p className="text-text/60 leading-8 max-w-md mb-10">
-              I'm always interested in learning, collaborating and
-              exploring new opportunities in web development.
-              Let's connect and create something meaningful.
+            <p className="text-text/70 leading-relaxed mb-8">
+              Have a project in mind or want to discuss an
+              opportunity? Feel free to contact me. I'm always
+              open to discussing new projects and opportunities.
             </p>
 
-            {/* Email */}
-            <a
-              href="mailto:your-email@example.com"
-              className="flex items-center gap-4 mb-7 group"
-            >
-              <div className="bg-accent/10 text-accent p-4 rounded-xl text-xl">
-                <FiMail />
+            <div className="flex items-center gap-4 mb-6">
+              <div className="bg-accent/10 p-3 rounded-lg">
+                <FiMail className="text-accent text-xl" />
               </div>
 
               <div>
                 <p className="text-sm text-text/50">Email</p>
-                <p className="group-hover:text-accent transition-colors">
-                  dipanshugurjar049@gmail.com
-                </p>
+                <a
+                  href="mailto:your-email@example.com"
+                  className="hover:text-accent transition"
+                >
+                  your-email@example.com
+                </a>
               </div>
-            </a>
+            </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-5 mt-10">
+            <div className="flex gap-5 mt-8">
               <a
-                href="https://github.com/"
+                href="https://github.com/your-username"
                 target="_blank"
                 rel="noreferrer"
+                className="text-2xl hover:text-accent transition"
                 aria-label="GitHub"
-                className="border border-white/10 p-4 rounded-xl text-xl hover:text-accent hover:border-accent transition-all"
               >
                 <FiGithub />
               </a>
 
               <a
-                href="https://www.linkedin.com/"
+                href="https://linkedin.com/in/your-username"
                 target="_blank"
                 rel="noreferrer"
+                className="text-2xl hover:text-accent transition"
                 aria-label="LinkedIn"
-                className="border border-white/10 p-4 rounded-xl text-xl hover:text-accent hover:border-accent transition-all"
               >
                 <FiLinkedin />
               </a>
             </div>
           </div>
 
-          {/* Right Side - Form UI */}
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="bg-card/40 border border-white/10 rounded-2xl p-6 sm:p-8"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {/* Right Side - Contact Form */}
+          <div className="bg-card/40 border border-white/10 rounded-2xl p-6 sm:p-8">
 
+            <form onSubmit={handleSubmit} className="space-y-5">
+
+              {/* Name */}
               <div>
-                <label className="block text-sm mb-2">Your Name</label>
+                <label className="block mb-2 text-sm">
+                  Your Name
+                </label>
+
                 <input
                   type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   placeholder="Enter your name"
                   required
-                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition-colors"
+                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition"
                 />
               </div>
 
+              {/* Email */}
               <div>
-                <label className="block text-sm mb-2">Your Email</label>
+                <label className="block mb-2 text-sm">
+                  Your Email
+                </label>
+
                 <input
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   placeholder="Enter your email"
                   required
-                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition-colors"
+                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition"
                 />
               </div>
-            </div>
 
-            <div className="mt-5">
-              <label className="block text-sm mb-2">Subject</label>
-              <input
-                type="text"
-                placeholder="Enter subject"
-                required
-                className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition-colors"
-              />
-            </div>
+              {/* Subject */}
+              <div>
+                <label className="block mb-2 text-sm">
+                  Subject
+                </label>
 
-            <div className="mt-5">
-              <label className="block text-sm mb-2">Message</label>
-              <textarea
-                rows="5"
-                placeholder="Write your message..."
-                required
-                className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition-colors resize-none"
-              ></textarea>
-            </div>
+                <input
+                  type="text"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  placeholder="Enter subject"
+                  required
+                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition"
+                />
+              </div>
 
-            <button
-              type="submit"
-              className="mt-6 w-full flex items-center justify-center gap-2 bg-accent text-primary font-semibold py-3 rounded-lg hover:bg-secondary hover:text-text transition-all duration-300"
-            >
-              Send Message <FiSend />
-            </button>
-          </form>
+              {/* Message */}
+              <div>
+                <label className="block mb-2 text-sm">
+                  Message
+                </label>
+
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Write your message..."
+                  rows="5"
+                  required
+                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition resize-none"
+                />
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-accent text-white py-3 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition disabled:opacity-50"
+              >
+                {loading ? "Sending..." : "Send Message"}
+                {!loading && <FiSend />}
+              </button>
+
+              {/* Status Message */}
+              {status && (
+                <p
+                  role="status"
+                  className={`text-sm text-center ${status.includes("successfully")
+                      ? "text-green-400"
+                      : "text-red-400"
+                    }`}
+                >
+                  {status}
+                </p>
+              )}
+
+            </form>
+          </div>
 
         </div>
       </div>
