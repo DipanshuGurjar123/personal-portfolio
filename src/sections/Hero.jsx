@@ -49,6 +49,14 @@ const Hero = () => {
             >
               Let's Connect <FiArrowUpRight />
             </a>
+
+            <a
+              href="/Dipanshu_Gurjar_ATS_Resume.docx"
+              download="Dipanshu_Gurjar_Resume.pdf"
+              className="border border-accent text-accent px-6 py-3 rounded-lg hover:bg-accent hover:text-white transition"
+            >
+              Download Resume
+            </a>
           </div>
 
           {/* Social Links */}

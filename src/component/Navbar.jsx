@@ -48,6 +48,15 @@ const Navbar = () => {
           </a>
         </div>
 
+        <a
+          href="/Dipanshu_Gurjar_ATS_Resume.docx"
+          target="_blank"
+          rel="noreferrer"
+          className="border border-accent text-accent px-5 py-2 rounded-lg hover:bg-accent hover:text-white transition"
+        >
+          Resume
+        </a>
+
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -61,11 +70,10 @@ const Navbar = () => {
 
       {/* Mobile Navigation */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-primary border-t border-white/10 transition-all duration-300 ${
-          isMenuOpen
+        className={`md:hidden absolute top-full left-0 w-full bg-primary border-t border-white/10 transition-all duration-300 ${isMenuOpen
             ? "opacity-100 visible"
             : "opacity-0 invisible pointer-events-none"
-        }`}
+          }`}
       >
         <ul className="flex flex-col items-center gap-5 py-6">
           {navLinks.map((link) => (
