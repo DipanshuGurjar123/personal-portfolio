@@ -1,3 +1,4 @@
+import { social } from "../data/portfolio";
 import {
   FiGithub,
   FiLinkedin,
@@ -9,17 +10,17 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-[calc(100vh-72px)] bg-primary text-text flex items-center px-5 sm:px-8 lg:px-16 py-16"
+      className="hero-bg min-h-[calc(100svh-72px)] text-text flex items-center px-5 sm:px-8 lg:px-16 py-16"
     >
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-14 items-center">
 
         {/* Left Content */}
-        <div>
-          <p className="text-accent tracking-[4px] text-sm font-semibold mb-4">
-            HELLO, I'M
+        <div className="min-w-0 text-center lg:text-left">
+          <p className="text-accent text-lg font-medium mb-3">
+            Hello, I'm
           </p>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight">
             Dipanshu
             <span className="text-accent"> Gurjar</span>
           </h1>
@@ -28,41 +29,41 @@ const Hero = () => {
             MERN Stack Developer
           </h2>
 
-          <p className="text-text/65 mt-5 leading-7 max-w-lg">
+          <p className="text-text/65 mt-5 leading-7 max-w-lg mx-auto lg:mx-0">
             I build responsive and user-friendly web applications
             using modern web technologies. Passionate about
             learning, creating and solving problems through code.
           </p>
 
           {/* Buttons */}
-          <div className="flex flex-wrap gap-4 mt-8">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center lg:justify-start gap-3 mt-8">
             <a
               href="#projects"
-              className="flex items-center gap-2 bg-accent text-primary px-6 py-3 rounded-lg font-semibold hover:bg-secondary hover:text-text transition-all duration-300"
+              className="flex items-center justify-center gap-2 bg-accent text-primary px-6 py-3 rounded-md font-semibold hover:bg-secondary hover:text-text transition-all duration-300"
             >
               View My Work <FiArrowUpRight />
             </a>
 
             <a
               href="#contact"
-              className="flex items-center gap-2 border border-accent text-accent px-6 py-3 rounded-lg hover:bg-accent hover:text-primary transition-all duration-300"
+              className="flex items-center justify-center gap-2 border border-accent text-accent px-6 py-3 rounded-md hover:bg-accent hover:text-primary transition-all duration-300"
             >
               Let's Connect <FiArrowUpRight />
             </a>
 
             <a
-              href="/Dipanshu_Gurjar_ATS_Resume.docx"
-              download="Dipanshu_Gurjar_Resume.pdf"
-              className="border border-accent text-accent px-6 py-3 rounded-lg hover:bg-accent hover:text-white transition"
+              href={social.resume}
+              download="Dipanshu_Gurjar_Resume.docx"
+              className="text-center border border-accent text-accent px-6 py-3 rounded-md hover:bg-accent hover:text-white transition"
             >
               Download Resume
             </a>
           </div>
 
           {/* Social Links */}
-          <div className="flex items-center gap-5 mt-9">
+          <div className="flex items-center justify-center lg:justify-start gap-5 mt-9">
             <a
-              href="https://github.com/"
+              href={social.github}
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -72,7 +73,7 @@ const Hero = () => {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href={social.linkedin}
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -84,11 +85,11 @@ const Hero = () => {
         </div>
 
         {/* Right Developer Visual */}
-        <div className="flex justify-center lg:justify-end">
+        <div className="min-w-0 flex justify-center lg:justify-end">
           <div className="w-full max-w-md">
 
             {/* Code Card */}
-            <div className="bg-[#192630] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+            <div className="bg-[#192630] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
 
               {/* Card Header */}
               <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
@@ -157,14 +158,14 @@ const Hero = () => {
                 </p>
 
                 <p className="text-accent mt-2">
-                  <span className="animate-pulse">▌</span>
+                  <span>▌</span>
                 </p>
               </div>
             </div>
 
             {/* Bottom Badge */}
             <div className="flex justify-center mt-5">
-              <div className="border border-accent/30 bg-card/40 px-5 py-3 rounded-full text-sm text-text/80">
+              <div className="text-center px-5 py-1 text-sm text-text/80">
                 <span className="text-accent mr-2">●</span>
                 Turning ideas into reality
               </div>

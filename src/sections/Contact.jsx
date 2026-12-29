@@ -1,5 +1,7 @@
+import Section from "../components/Section";
+import { social } from "../data/portfolio";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { FiSend, FiMail, FiGithub, FiLinkedin } from "react-icons/fi";
 
@@ -65,24 +67,8 @@ const Contact = () => {
   };
 
   return (
-    <section
-      id="contact"
-      className="bg-primary text-text px-5 sm:px-8 lg:px-16 py-20"
-    >
-      <div className="max-w-7xl mx-auto">
-
-        {/* Heading */}
-        <div className="text-center mb-14">
-          <p className="text-accent tracking-widest text-sm mb-3">
-            GET IN TOUCH
-          </p>
-
-          <h2 className="text-3xl sm:text-4xl font-bold">
-            Contact Me
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <Section id="contact" label="Get in touch" title="Contact Me">
+        <div className="grid gap-10 xl:grid-cols-2">
 
           {/* Left Side */}
           <div>
@@ -104,10 +90,10 @@ const Contact = () => {
               <div>
                 <p className="text-sm text-text/50">Email</p>
                 <a
-                  href="mailto:your-email@example.com"
-                  className="hover:text-accent transition"
+                  href={`mailto:${social.email}`}
+                  className="break-all hover:text-accent transition"
                 >
-                  your-email@example.com
+                  {social.email}
                 </a>
               </div>
             </div>
@@ -115,7 +101,7 @@ const Contact = () => {
             {/* Social Links */}
             <div className="flex gap-5 mt-8">
               <a
-                href="https://github.com/your-username"
+                href={social.github}
                 target="_blank"
                 rel="noreferrer"
                 className="text-2xl hover:text-accent transition"
@@ -125,7 +111,7 @@ const Contact = () => {
               </a>
 
               <a
-                href="https://linkedin.com/in/your-username"
+                href={social.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="text-2xl hover:text-accent transition"
@@ -137,75 +123,79 @@ const Contact = () => {
           </div>
 
           {/* Right Side - Contact Form */}
-          <div className="bg-card/40 border border-white/10 rounded-2xl p-6 sm:p-8">
+          <div className="card rounded-2xl p-6 sm:p-8">
 
             <form onSubmit={handleSubmit} className="space-y-5">
 
               {/* Name */}
               <div>
-                <label className="block mb-2 text-sm">
+                <label htmlFor="name" className="block mb-2 text-sm">
                   Your Name
                 </label>
 
                 <input
                   type="text"
+                  id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Enter your name"
                   required
-                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition"
+                  className="field"
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label className="block mb-2 text-sm">
+                <label htmlFor="email" className="block mb-2 text-sm">
                   Your Email
                 </label>
 
                 <input
                   type="email"
+                  id="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Enter your email"
                   required
-                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition"
+                  className="field"
                 />
               </div>
 
               {/* Subject */}
               <div>
-                <label className="block mb-2 text-sm">
+                <label htmlFor="subject" className="block mb-2 text-sm">
                   Subject
                 </label>
 
                 <input
                   type="text"
+                  id="subject"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Enter subject"
                   required
-                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition"
+                  className="field"
                 />
               </div>
 
               {/* Message */}
               <div>
-                <label className="block mb-2 text-sm">
+                <label htmlFor="message" className="block mb-2 text-sm">
                   Message
                 </label>
 
                 <textarea
+                  id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Write your message..."
                   rows="5"
                   required
-                  className="w-full bg-primary border border-white/10 rounded-lg px-4 py-3 outline-none focus:border-accent transition resize-none"
+                  className="field resize-none"
                 />
               </div>
 
@@ -213,7 +203,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-accent text-white py-3 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition disabled:opacity-50"
+                className="w-full bg-accent text-primary font-semibold py-3 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition disabled:opacity-50"
               >
                 {loading ? "Sending..." : "Send Message"}
                 {!loading && <FiSend />}
@@ -236,8 +226,7 @@ const Contact = () => {
           </div>
 
         </div>
-      </div>
-    </section>
+    </Section>
   );
 };
 

@@ -1,53 +1,10 @@
-import { FiBookOpen, FiCode, FiTarget, FiUser } from "react-icons/fi";
+import { details } from "../data/portfolio";
+import Section from "../components/Section";
 
-const About = () => {
-  const details = [
-    {
-      icon: <FiBookOpen />,
-      title: "Education",
-      description: "B.Tech in Computer Science",
-    },
-    {
-      icon: <FiCode />,
-      title: "Focus",
-      description: "MERN Stack Development",
-    },
-    {
-      icon: <FiTarget />,
-      title: "Goal",
-      description: "Become a Skilled Developer",
-    },
-    {
-      icon: <FiUser />,
-      title: "Currently",
-      description: "3rd Year Student",
-    },
-  ];
-
-  return (
-    <section
-      id="about"
-      className="bg-primary text-text px-5 sm:px-8 lg:px-16 py-20"
-    >
-      <div className="max-w-7xl mx-auto">
-
-        {/* Section Heading */}
-        <div className="mb-12">
-          <p className="text-accent tracking-[4px] text-sm font-semibold mb-3">
-            GET TO KNOW ME
-          </p>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
-            About <span className="text-accent">Me</span>
-          </h2>
-        </div>
-
-        {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-          {/* Left Content */}
-          <div>
-            <h3 className="text-2xl sm:text-3xl font-semibold mb-6">
+const About = () => (
+  <Section id="about" label="Get to know me" title="About Me">
+    <div className="max-w-2xl">
+      <h3 className="text-2xl sm:text-3xl font-semibold mb-6">
               A passionate developer who loves building things for the web.
             </h3>
 
@@ -82,34 +39,19 @@ const About = () => {
                 Expected Graduation: 2028
               </p>
             </div>
+    </div>
+    <dl className="mt-12 grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10 rounded-xl overflow-hidden">
+      {details.map((item) => (
+        <div key={item.title} className="flex gap-4 bg-primary p-5">
+          <span className="text-accent text-xl mt-1">{item.icon}</span>
+          <div>
+            <dt className="text-sm text-text/55">{item.title}</dt>
+            <dd className="font-semibold">{item.description}</dd>
           </div>
-
-          {/* Right Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {details.map((item, index) => (
-              <div
-                key={index}
-                className="bg-card/50 border border-white/10 rounded-xl p-6 hover:border-accent/60 hover:-translate-y-2 transition-all duration-300"
-              >
-                <div className="text-3xl text-accent mb-5">
-                  {item.icon}
-                </div>
-
-                <h4 className="text-lg font-semibold mb-2">
-                  {item.title}
-                </h4>
-
-                <p className="text-sm text-text/60 leading-6">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
         </div>
-      </div>
-    </section>
-  );
-};
+      ))}
+    </dl>
+  </Section>
+);
 
 export default About;

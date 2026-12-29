@@ -1,4 +1,4 @@
-import React from "react";
+import { social } from "../data/portfolio";
 import {
   FiGithub,
   FiLinkedin,
@@ -9,9 +9,9 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1B2935] text-text px-5 sm:px-8 lg:px-16 pt-12 pb-6">
+    <footer className="border-t border-white/10 bg-[#0b141c] text-text px-5 sm:px-8 lg:px-16 pt-12 pb-6">
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
 
         {/* Main Footer */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 pb-10">
@@ -57,7 +57,7 @@ const Footer = () => {
 
             <div className="flex gap-4">
               <a
-                href="https://github.com/your-username"
+                href={social.github}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
@@ -67,7 +67,7 @@ const Footer = () => {
               </a>
 
               <a
-                href="https://linkedin.com/in/your-username"
+                href={social.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"

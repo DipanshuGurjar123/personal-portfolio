@@ -1,10 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #233342;
-  --color-accent: #CE8054;
-  --color-secondary: #B35340;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-primary: #0f1a24;
+  --color-accent: #e09a6b;
+  --color-secondary: #c97f52;
   --color-burgundy: #6F3637;
-  --color-card: #4B2B31;
-  --color-text: #F5EDE6;
+  --color-card: #1a2a38;
+  --color-text: #eef1f4;
 }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+@layer components {
+  .card { @apply border border-white/10 bg-card/60; }
+  .field { @apply w-full rounded-lg border border-white/10 bg-primary px-4 py-3 outline-none transition focus:border-accent; }
+  .hero-bg { background: radial-gradient(ellipse at 80% 30%, rgb(224 154 107 / .14), transparent 55%); }
+}
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+h1, h2 { letter-spacing: -0.025em; }

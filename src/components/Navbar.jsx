@@ -1,23 +1,16 @@
+import { navLinks, social } from "../data/portfolio";
 import { useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-    { name: "Education", href: "#education" },
-  ];
 
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <nav className="w-full bg-primary text-text border-b border-white/10 relative z-50">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-4 flex items-center justify-between">
+    <nav className="sticky top-0 w-full bg-primary/85 backdrop-blur text-text border-b border-white/10 z-50">
+      <div className="max-w-6xl mx-auto sm:px-2 py-4 flex items-center justify-between">
 
         {/* Logo */}
         <a href="#home" className="text-2xl font-bold tracking-wider">
@@ -25,7 +18,7 @@ const Navbar = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center gap-6 lg:gap-8">
+        <ul className="hidden lg:flex items-center gap-6 lg:gap-8">
           {navLinks.map((link) => (
             <li key={link.name}>
               <a
@@ -39,28 +32,22 @@ const Navbar = () => {
         </ul>
 
         {/* Desktop CTA */}
-        <div className="hidden md:block">
+        <div className="hidden lg:flex gap-3">
+          <a href={social.resume} target="_blank" rel="noreferrer" onClick={closeMenu} className="inline-block border border-accent text-accent px-5 py-2 rounded-md hover:bg-accent hover:text-primary transition">
+              Resume
+            </a>
           <a
             href="#contact"
-            className="inline-block border border-accent text-accent px-5 py-2 rounded-full hover:bg-accent hover:text-primary transition-all duration-300"
+            className="inline-block border border-accent text-accent px-5 py-2 rounded-md hover:bg-accent hover:text-primary transition-all duration-300"
           >
             Let's Connect
           </a>
         </div>
 
-        <a
-          href="/Dipanshu_Gurjar_ATS_Resume.docx"
-          target="_blank"
-          rel="noreferrer"
-          className="border border-accent text-accent px-5 py-2 rounded-lg hover:bg-accent hover:text-white transition"
-        >
-          Resume
-        </a>
-
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden text-2xl text-accent p-2"
+          className="lg:hidden text-2xl text-accent p-2"
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
         >
@@ -70,7 +57,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-primary border-t border-white/10 transition-all duration-300 ${isMenuOpen
+        className={`lg:hidden absolute top-full left-0 w-full bg-primary border-t border-white/10 transition-all duration-300 ${isMenuOpen
             ? "opacity-100 visible"
             : "opacity-0 invisible pointer-events-none"
           }`}
@@ -95,6 +82,11 @@ const Navbar = () => {
               className="inline-block bg-accent text-primary px-6 py-2 rounded-full font-medium hover:bg-secondary hover:text-text transition-all duration-300"
             >
               Let's Connect
+            </a>
+          </li>
+          <li>
+            <a href={social.resume} target="_blank" rel="noreferrer" onClick={closeMenu} className="inline-block border border-accent text-accent px-5 py-2 rounded-md hover:bg-accent hover:text-primary transition">
+              Resume
             </a>
           </li>
         </ul>
